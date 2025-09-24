@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.4.2/css/all.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<link rel="stylesheet" type="text/css" href="css/style.css" />
+<link rel="stylesheet" type="text/css" href="css/normalize.css" />
+<link rel="icon" href="img/icon.png">
+<title>Sem Conexão</title>
+</head>
+<body>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark ">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="index.html"><img src="img/Logo-Adyl.png" width="100" height="55" class="d-inline-block align-top" alt="" loading="lazy"></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-center " id="navbarSupportedContent">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="index.html"><i class="fas fa-home"></i> Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="abertura.html"><i class="fa fa-plus"></i> Abertura</a></li>
+          <li class="nav-item"><a class="nav-link active" href="lentidao.html"><i class="fa fa-spinner"></i> Lentidão</a></li>
+          <li class="nav-item"><a class="nav-link active" href="seminternet.html"><i class="fas fa-times-circle"></i> Sem Conexão</a></li>
+          <li class="nav-item"><a class="nav-link active" href="telefonia.html"><i class="fas fa-phone"></i> Telefonia</a></li>
+        </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid mt-3">
+  <form onsubmit="captura(event)">
+  <h2 class="text-center mb-3 fw-bold text-primary">Script Sem Internet</h2>
+  <p class="text-center text-dark mb-2 fs-3">Preencha as informações abaixo para relatar seu problema</p>
+  <div class="buttons ">
+    <form onsubmit="captura(event)">
+      <label class="form-label fw-bold" id="label_rb">PPPoE Autenticado? </label><br />
+      <input name="rb1" id="rb1" type="radio" value="Sim" /> Sim<br />
+      <input name="rb1" id="rb1b" type="radio" value="Não" /> Não<br />
+      <br />
+      <div class="mb-4">
+        <label class="form-label fw-bold">Sinal de fibra:</label>
+        <input type="name" class="form-control" id="sinalfibra">
+      </div>
+      <div class="row">
+        <div class="col-md-6 mb-4">
+          <label for="los" class="form-label fw-bold">LOS:</label>
+          <select id="los" class="form-select form-control" name="los">
+            <option value="">Selecione</option>
+            <option value="Acesa">Acesa</option>
+            <option value="Piscando">Piscando</option>
+            <option value="Apagada">Apagada</option>
+            <option value="Não Condiz-Radio/ADSL">Não Condiz-Radio/ADSL</option>
+          </select>
+        </div>
+        <div class="col-md-6 mb-4">
+          <label class="form-label fw-bold">LEDs: </label>
+          <input type="text" class="form-control" id="leds" placeholder="Ex.: LOS Piscando em verde/vermelho">
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <label class="form-label fw-bold">Conferido cabos? </label><br />
+          <input name="Conferido cabos?" id="rb2a" type="radio" value="Sim" /> Sim<br />
+          <input name="Conferido cabos?" id="rb2b" type="radio" value="Não" /> Não<br />
+        </div>
+        <div class="col-md-4 mb-4">
+          <label class="form-label fw-bold">Reiniciado equipamento? </label><br />
+          <input name="Reiniciado equipamento?" id="rb3a" type="radio" value="Sim" /> Sim<br />
+          <input name="Reiniciado equipamento?" id="rb3b" type="radio" value="Não" /> Não<br />
+        </div>
+        <div class="col-md-4 mb-4">
+          <label class="form-label fw-bold">Tem cabo direto? </label><br />
+          <input name="Tem cabo direto?" id="rb4a" type="radio" value="Sim" /> Sim<br />
+          <input name="Tem cabo direto?" id="rb4b" type="radio" value="Não" /> Não<br />
+        </div>
+      </div>
+      <div class="col mb-4">
+        <label class="form-label fw-bold">Status Atual: </label>
+        <input type="text" class="form-control" id="statusAtual" placeholder="Ex.: Permanece desconectado, Normalizado">
+      </div>
+      <div class="row">
+        <div class="col-md-6 mb-4">
+          <label for="tel1" class="form-label fw-bold">Telefone 1: </label>
+          <input type="text" name="tel1" class="form-control" id="tel1">
+        </div>
+        <div class="col-md-6 mb-4">
+          <label class="form-label fw-bold">Telefone 2: </label>
+          <input type="text" class="form-control" id="tel2">
+        </div>
+      </div>
+      <div class="mb-4">
+        <label class="form-label fw-bold">OBS: </label>
+        <textarea type="text" class="form-control" id="obs" rows="3"></textarea>
+      </div>
+      <div class="form-check mb-4">
+        <input class="form-check-input" type="checkbox" value="Sim" id="cadastroConferido">
+        <label class="form-check-label" for="cadastroConferido">Cadastro Conferido</label>
+      </div>
+      <div class="d-flex justify-content-center">
+        <button type="submit" class="btn btn-success col-3">Gerar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <!-- Alerta que aparece quando copia -->
+      <div id="alert-copiado" class="alert alert-success text-center m-2" role="alert" style="display: none;">
+        Texto copiado!
+      </div>
+
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Resumo dos Dados Sem Internet</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p id="demo"></p>
+        <p id="demo2"></p>
+      </div>
+      <div class="modal-footer">
+        <!-- Botão copiar -->
+        <button type="button" class="btn btn-primary" onclick="copiarTexto()">Copiar</button>
+        <!-- Botão fechar que recarrega -->
+        <button type="button" class="btn btn-danger" onclick="fecharModal()">Fechar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Copiar conteúdo dos dois <p>
+  function copiarTexto() {
+    const texto1 = document.getElementById("demo").innerText;
+    const texto2 = document.getElementById("demo2").innerText;
+    const textoFinal = (texto1 + "\n" + texto2).trim();
+
+    navigator.clipboard.writeText(textoFinal).then(() => {
+      let alerta = document.getElementById("alert-copiado");
+      alerta.style.display = "block"; 
+      setTimeout(() => {
+        alerta.style.display = "none"; 
+      }, 3000);
+    });
+  }
+
+  // Fechar modal e recarregar a página
+  function fecharModal() {
+    const modal = bootstrap.Modal.getInstance(document.getElementById('exampleModal'));
+    modal.hide();
+    location.reload();
+  }
+</script>
+
+<script src="javascript.js"></script>
+</body>
+</html>

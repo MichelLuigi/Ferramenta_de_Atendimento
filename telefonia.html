@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.4.2/css/all.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<link rel="stylesheet" type="text/css" href="css/style.css" />
+<link rel="stylesheet" type="text/css" href="css/normalize.css" />
+<link rel="icon" href="img/icon.png">
+<title>Telefonia</title>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark ">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="index.html"><img src="img/Logo-Adyl.png" width="100" height="55" class="d-inline-block align-top" alt="" loading="lazy"></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-center " id="navbarSupportedContent">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="index.html"><i class="fas fa-home"></i> Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="abertura.html"><i class="fa fa-plus"></i> Abertura</a></li>
+        <li class="nav-item"><a class="nav-link active" href="lentidao.html"><i class="fa fa-spinner"></i> Lentidão</a></li>
+        <li class="nav-item"><a class="nav-link active" href="seminternet.html"><i class="fas fa-times-circle"></i> Sem Conexão</a></li>
+        <li class="nav-item"><a class="nav-link active" href="telefonia.html"><i class="fas fa-phone"></i> Telefonia</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid mt-3">
+  <form onsubmit="captura(event)">
+  <h2 class="text-center mb-3 fw-bold text-primary">Script de Telefonia</h2>
+  <p class="text-center text-dark mb-2 fs-3">Preencha as informações abaixo para relatar seu problema</p>
+  <div class="buttons">
+    <form id="form1" onsubmit="captura(event)">
+      <div class="col-md-6 mb-4">
+        <label for="tipoProblema" class="form-label fw-bold">Tipo do Problema:</label>
+        <select id="tipoProblema" class="form-select form-control" onchange="campos()" autocomplete="off" name="tipoProblema">
+          <option value="">Selecione</option>
+          <option id="naofaz" name="naofaz" value="Não Faz Ligações">Não Faz Ligações</option>
+          <option id="naorecebe" name="naorecebe" value="Não Recebe Ligações">Não Recebe Ligações</option>
+          <option id="outros" name="outros" value="Demais Problemas/Outro">Outro</option>
+        </select>
+      </div>
+      <div class="col-md-6 mb-3 extra3" style="display: none;">
+        <label class="form-label fw-bold ndl">Número com defeito: </label>
+        <input type="text" class="form-control ndi" id="numDefeito" placeholder="Ex.: (00) 00000-0000" autocomplete="off">
+      </div>
+      <div class="row extra1" style="display: none;">
+        <div class="col">
+          <label class="form-label fw-bold nal">Número de A (Origem): </label>
+          <input type="tel" class="form-control nai" id="numA" placeholder="Ex.: (00) 00000-0000" autocomplete="off">
+        </div>
+        <div class="col mb-3">
+          <label class="form-label fw-bold nbl">Número de B (Destino): </label>
+          <input type="tel" class="form-control nbi" id="numB" placeholder="Ex.: (00) 00000-0000" autocomplete="off">
+        </div>
+      </div>
+      <div class="mb-4 extra3" style="display: none;">
+        <label class="form-label fw-bold dpl">Descrição do problema: </label>
+        <textarea type="text" class="form-control dpi" id="descProblema" rows="3"></textarea>
+      </div>
+      <div class="row">
+        <div class="col extra1 extra2" style="display: none;">
+          <label class="form-label fw-bold fdl">Formato de Discagem:</label>
+          <input type="text" class="form-control fdi" id="formatoDisc" placeholder="Ex.: 0555421218900">
+        </div>
+        <div class="col mb-3 extra1 extra2" style="display: none;">
+          <label class="form-label fw-bold htl">Data/Hora da Tentativa: </label>
+          <input type="text" id="dataTentativa" class="form-control hti">
+        </div>
+      </div>
+      <div class="mb-3 extra1 extra2" style="display: none;">
+        <label class="form-label fw-bold arl">Recebe algum áudio de retorno?</label>
+        <input type="text" class="form-control ari" id="audioRetorno">
+      </div>
+      <div class="row">
+        <div class="col">
+          <label class="form-label fw-bold">Nome do Responsável para Retorno: </label>
+          <input type="text" class="form-control" id="nomeRetorno">
+        </div>
+        <div class="col mb-3">
+          <label class="form-label fw-bold">Número Para Retorno: </label>
+          <input type="tel" class="form-control" id="numeroRetorno" placeholder="Ex.: (00) 00000-0000">
+        </div>
+      </div>
+      <div class="mb-4">
+        <label class="form-label fw-bold">OBS: </label>
+        <textarea type="text" class="form-control" id="obsTelefonia" rows="3"></textarea>
+      </div>
+      <div class="form-check mb-4 ">
+        <input class="form-check-input" type="checkbox" value="Sim" id="cadastroConferidoTel">
+        <label class="form-check-label" for="cadastroConferidoTel">Cadastro Conferido</label>
+      </div>
+      <div class="d-flex justify-content-center">
+        <button type="submit" class="btn btn-success col-3">Gerar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <!-- Alerta que aparece quando copia -->
+      <div id="alert-copiado" class="alert alert-success text-center m-2" role="alert" style="display: none;">
+        Texto copiado!
+      </div>
+
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Resumo dos Dados de Telefonia</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p id="demo"></p>
+        <p id="demo2"></p>
+      </div>
+      <div class="modal-footer">
+        <!-- Botão copiar -->
+        <button type="button" class="btn btn-primary" onclick="copiarTexto()">Copiar</button>
+        <!-- Botão fechar que recarrega -->
+        <button type="button" class="btn btn-danger" onclick="fecharModal()">Fechar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function campos() {
+  if ($('option[name="naofaz"]:selected').val() === "Não Faz Ligações") {
+    document.querySelector(".ndl")?.removeAttribute("id");
+    document.querySelector(".ndi")?.removeAttribute("id");
+    document.querySelector(".ndi")?.removeAttribute("required");
+    document.querySelector(".dpl")?.removeAttribute("id");
+    document.querySelector(".dpi")?.removeAttribute("id");
+    $('.extra1').show();
+    $('.extra3').hide();
+  } else if ($('option[name="naorecebe"]:selected').val() === "Não Recebe Ligações") {
+    document.querySelector(".ndl")?.removeAttribute("id");
+    document.querySelector(".ndi")?.removeAttribute("id");
+    document.querySelector(".ndi")?.removeAttribute("required");
+    document.querySelector(".dpl")?.removeAttribute("id");
+    document.querySelector(".dpi")?.removeAttribute("id");
+    document.querySelector(".dpi")?.removeAttribute("required");
+    document.querySelector(".fdl")?.removeAttribute("id");
+    document.querySelector(".fdi")?.removeAttribute("id");
+    document.querySelector(".fdi")?.removeAttribute("required");
+    document.querySelector(".htl")?.removeAttribute("id");
+    document.querySelector(".hti")?.removeAttribute("id");
+    document.querySelector(".hti")?.removeAttribute("required");
+    document.querySelector(".arl")?.removeAttribute("id");
+    document.querySelector(".ari")?.removeAttribute("id");
+    document.querySelector(".ari")?.removeAttribute("required");
+    $('.extra1').show();
+    $('.extra2').hide();
+  } else if ($('option[name="outros"]:selected').val() === "Demais Problemas/Outro") {
+    document.querySelector(".nal")?.removeAttribute("id");
+    document.querySelector(".nai")?.removeAttribute("id");
+    document.querySelector(".nai")?.removeAttribute("required");
+    document.querySelector(".nbl")?.removeAttribute("id");
+    document.querySelector(".nbi")?.removeAttribute("id");
+    document.querySelector(".nbi")?.removeAttribute("required");
+    document.querySelector(".fdl")?.removeAttribute("id");
+    document.querySelector(".fdi")?.removeAttribute("id");
+    document.querySelector(".fdi")?.removeAttribute("required");
+    document.querySelector(".htl")?.removeAttribute("id");
+    document.querySelector(".hti")?.removeAttribute("id");
+    document.querySelector(".hti")?.removeAttribute("required");
+    document.querySelector(".arl")?.removeAttribute("id");
+    document.querySelector(".ari")?.removeAttribute("id");
+    document.querySelector(".ari")?.removeAttribute("required");
+    $('.extra1').hide();
+    $('.extra2').hide();
+    $('.extra3').show();
+  } else {
+    $('.extra1').hide();
+    $('.extra2').hide();
+    $('.extra3').hide();
+  }
+}
+
+// Função copiar texto
+function copiarTexto() {
+  const texto1 = document.getElementById("demo").innerText;
+  const texto2 = document.getElementById("demo2").innerText;
+  const textoFinal = (texto1 + "\n" + texto2).trim();
+
+  navigator.clipboard.writeText(textoFinal).then(() => {
+    let alerta = document.getElementById("alert-copiado");
+    alerta.style.display = "block"; 
+    setTimeout(() => {
+      alerta.style.display = "none"; 
+    }, 3000);
+  });
+}
+
+// Fechar modal e atualizar página
+function fecharModal() {
+  const modal = bootstrap.Modal.getInstance(document.getElementById('exampleModal'));
+  modal.hide();
+  location.reload();
+}
+</script>
+
+
+<script src="javascript.js"></script>
+</body>
+</html>

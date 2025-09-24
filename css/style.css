@@ -1,0 +1,670 @@
+/*============RESET==============*/
+*{
+  margin: 0; padding: 0; font-size: 100%; border: none; outline: none; font-weight: 300; box-sizing: border-box; font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+  background-color: #F5F5F5;
+}
+
+a{
+  text-decoration: none;
+}
+
+ul{
+  list-style: none;
+}
+
+img{
+  max-width: 100%;
+}
+
+
+/*===========CONTAINER===========*/
+.container {
+  width: 100%; float: left; padding: 2% 2%; text-align: center;
+}
+
+.bg-crimson{
+  background:#a60105;
+}
+
+/*===========CABECALHO===========*/
+.logo{
+  width: 60px; height: 60px; float: left; background: url(../img/adyltelecom.png) center center/60px no-repeat;
+  font-size: 0;
+}
+.btn-menu {
+  width: 56px; height: 56px; float: right; text-align: center; color: #fff; border-radius: 56px; cursor: pointer;
+}
+
+/*============MENU=============*/
+.Menu{
+  display: none; width: 100%; height: 100%; position: fixed; background-color: rgba(0,0,0,0.9); top: 0; left: 0;
+}
+.btn-close{
+  font-size: 1.5em; color: #fff; float: right; cursor: pointer; margin: 2% 3% 0 0;
+}
+.Menu ul {
+    width: 100%;
+    float: left;
+    text-align: left; /* Alinha os itens à esquerda */
+    padding-left: 20px; /* Espaço da borda */
+}
+
+.Menu li {
+    padding: 10px 0; /* Espaçamento vertical entre itens */
+    float: none;      /* Remove float que pode causar centralização */
+}
+
+.Menu li a {
+    font-size: 1.5em;
+    color: #fff;
+    display: flex;         /* Para alinhar ícone + texto corretamente */
+    align-items: center;   /* Centraliza verticalmente */
+    gap: 8px;              /* Espaçamento entre ícone e texto */
+    padding: 5px 0;
+}
+
+/* Media queries: manter sempre à esquerda no desktop */
+@media screen and (min-width: 960px){
+    .Menu{
+        float: left !important; /* Remove float right que empurra o menu */
+        display: block !important;
+        text-align: left; 
+        background: #F5F5F5;
+    }
+
+    .Menu li {
+        float: left; /* Mantém itens na linha horizontal */
+    }
+
+    .Menu li a {
+        color: #130400;
+        font-size: 1.5em;
+        padding: 15px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+}
+.Menu li a:hover{
+  border: 1px solid #a60105;
+}
+
+
+/*===========BANNER============*/
+.banner{
+  background: url(../img/banner.png) no-repeat center;
+  
+}
+.banner h2{
+  font-size: 2.5em ; color: #fff; font-weight: 700;
+}
+.banner h3{
+  font-size: 1.5em; color: #fff;
+}
+
+
+/*===========CENTRO============*/
+
+.centro h2{  
+  font-size: 1.5em; font-weight: 500; float: left; color: #474a51; margin-left: 0;
+}
+
+.buttons{
+   margin-left: 0; margin-top: 7px; padding: 2% 13% 2% 13%; border: 2px solid rgba(0, 0, 0, 0.125); border-radius: 0.25rem;
+}
+
+.buttons ul li{
+  float: left; margin: 1%;  height: 120px; padding: 0;
+}
+
+
+.buttons ul li a{
+  width: 100%; height: 120px; cursor: pointer; font-weight: 700; display: inline-block; margin-bottom: 10px;
+}
+
+.buttons ul li a i{
+  margin-bottom: 10px;
+}
+
+.com{
+  margin-left: 0; margin-top: 7px; padding: 2%; border: 1px solid rgba(0, 0, 0, 0.125); border-radius: 0.25rem;
+}
+
+.com ul li{
+  float: left; margin: 1%;  height: 80px; padding: 0;
+}
+
+
+.com ul li a{
+  width: 100%; height: 80px; cursor: pointer; font-weight: 5/00; display: inline-block; font-size: 1em; margin-bottom: 10px
+}
+
+.com ul li a i{
+  margin-bottom: 10px;
+}
+
+.buttons ul li a i{
+  margin-bottom: 10px;
+}
+
+.btn{
+  border-radius: 0.30rem; 
+  text-transform: none; 
+  text-decoration: none;
+  font-size: 1.25rem; 
+  padding: 0.5rem 1rem; 
+  
+}
+
+.btn:active{
+  animation: 3s linear infinite;
+}
+
+.abertura { 
+  color: #4f88f3; border: 2px solid #4f88f3;
+}
+
+.abertura:hover {
+  color: #ffffff; background: #4f88f3;
+}
+
+.lenta { 
+  color: #ff9307; border: 2px solid #ff9307;
+}
+
+.lenta:hover {
+  color: #ffffff; background: #ff9307;
+}
+
+.sem {
+  color: #c82333; border: 2px solid #c82333;
+}
+
+.sem:hover{
+  color: #fff; background: #c82333;
+}
+
+.telefone {
+  color: green; border: 2px solid green;
+}
+
+.telefone:hover{
+  color: #fff; background: green;
+}
+
+.comercial {
+  color: #007bff; border: 2px solid #007bff;
+}
+
+.comercial:hover{
+  color: #fff; background: #007bff;
+}
+
+.trocas{
+  color: #9a06d4; border: 2px solid #9a06d4;
+}
+
+.trocas:hover{
+  color: #fff; background:  #9a06d4;
+}
+/*===========RODAPE============*/
+
+
+.rodape p{
+  font-size: 1em; color: rgba(255, 255, 255, 0.959);
+}
+
+/*===========FORM============*/
+
+.php p{
+  font-size: 1em;
+}
+
+.php h3{
+  font-size: 2em; font-weight: 700;
+}
+  
+#check{
+  float: left;
+  font-size: 1.10em;
+  color: #424144;
+  display: block;
+  margin-right: 1em;
+  margin-top: 0.5em;
+  
+}
+
+#check label{
+  color: #424144;
+  float: left;
+  margin-right: 15px;
+  margin-bottom: 15px;
+}
+
+#check input{
+  float: left;
+  margin-right: 2px;
+}
+
+/* Elementos de classe "grupo" nos estados das pseudoclasses "before" e "after" */
+.grupo:before, .grupo:after {
+  display: table;
+}
+
+/* Elementos de classe "grupo" no estado da pseudoclasse "after" */
+.grupo:after {
+  clear: both;
+}
+
+/* Elementos de tag <fieldset>*/
+fieldset{
+  border: 0;
+}
+
+.campo {
+  margin-bottom: 1em;
+}
+
+.btn-geral{
+  text-decoration: none;
+  color: #F5F5F5;
+  font-size: 1.5em;
+  background: green;
+  height: 50px;
+  cursor: pointer;
+  border-radius: 00.20em;
+}
+
+.btn-gerar{
+  float: left;
+}
+
+.btn-voltar{
+  width: 50%;
+}
+
+.btn-geral:hover {
+  background: rgb(113, 192, 113);
+  box-shadow: inset 2px 2px 2px rgba(0,0,0,0.2);
+  text-shadow: none;
+}
+
+/* Elementos de classe "campo" de tag <label> */
+.campo label {
+  margin-bottom: 0.2em;
+  color: #424144;
+  display: table;
+  
+}
+
+fieldset.grupo{
+  padding-left: 0;
+}
+
+fieldset.grupo1{
+  padding-left: 0;
+  padding-top: 0;
+}
+
+/* Elementos de classe "campo" ou "grupo" de tag <fieldset> */
+fieldset.grupo .campo {
+  margin-right: 1.5em; float: left;
+}
+
+fieldset.grupo1 .campo {
+  float: left;
+  width: auto;
+}
+
+/* Elementos de classe "campo" das tags <input> com atributo text e email, da tag <select> e da tag <textarea>*/
+.campo input[type="text"], .campo input[type="email"], .campo input[type= "time"], .campo input[type="number"], .campo input[type="datetime-local"], .campo select{
+  padding: 0.2em;
+  border: 1px solid #9e9ca1;
+  /*box-shadow: 2px 2px 2px rgba(0,0,0,0.2);*/
+  display:table;
+  height: 35px;
+  width: 50%;
+  
+}
+
+.campo textarea{
+  width: 50%; display: table; border: 1px solid #9e9ca1;
+}
+
+
+.extra {
+  display: none;
+}
+
+.modal {
+  background-color: rgba(0, 0, 0, .8);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+}
+
+.modal-content {
+  margin: 0 auto;
+  margin-top: 3%;
+  max-width: 600px;
+  background-color: #eee;
+  padding: 0;
+  box-shadow: 0 0 2px #fff;
+}
+
+.modal-header h1{
+  font-weight: bold;
+  text-align: center;
+}
+
+.modal-header, .modal-body, .modal-footer{
+  padding: 10px;
+}
+
+.modal-header{
+  background-color: #ccc;
+}
+
+.modal-footer{
+  background-color: #ccc;
+}
+
+
+/*=========MOBILE FIRST==========*/
+
+/*SMARTPHONES*/
+@media screen and (min-width: 270px){
+  .logo{
+    width: 180px; float: left; background: url(../img/adyltelecom.png) center center/180px no-repeat;
+  }
+
+  .buttons ul li {
+    width: 100%;
+  }
+
+  .com ul li {
+    width: 100%;
+  }
+
+  .campo input[type="text"], .campo input[type="email"], .campo input[type= "time"], .campo input[type="number"], .campo select, .campo textarea {
+    width: 100%;
+  }
+
+  fieldset.grupo .campo {
+    width: auto;
+  }
+
+  fieldset.grupo1 .campo {
+    width: 20%; margin-right: 1em;
+  }
+
+  .campo textarea{
+    width: 100%;
+  }
+  
+  .btn-geral{
+    width: 100%;
+  }
+
+}
+
+/*TABLETS*/
+@media screen and (min-width: 768px){
+  .logo{
+    width: 180px; float: left; background: url(../img/adyltelecom.png) center center/180px no-repeat;
+    
+  }
+  .banner h3{
+    font-size: 1.5em; color: #fff;
+  }
+
+  .buttons ul li {
+    width: 48%;
+  }
+
+  .com ul li {
+    width: 100%;
+  }
+
+  .campo input[type="text"], .campo input[type="email"], .campo input[type= "time"], .campo input[type="number"], .campo select, .campo textarea {
+    width: 80%;  
+  }
+
+  fieldset.grupo .campo {
+    width: 35%; margin-right: 0;
+  }
+
+  .btn-geral {
+    width: 50%;
+  }
+
+ 
+}
+
+/*MEDIUM DEVICES*/
+@media screen and (min-width: 960px){
+  .logo{
+    width: 160px; float: left; background: url(../img/adyltelecom.png) center center/160px no-repeat;
+    
+  }
+  .btn-menu {
+    display: none;
+  }
+  .btn-close{
+    display: none;
+  }
+
+  .Menu{
+    width: auto; height: 56px; line-height: 56px; float: right; background: #F5F5F5;  display: block !important; position: static; font-weight: 700;
+  }
+
+  .banner h3{
+    font-size: 2em; color: #fff;
+  }
+
+  .Menu li{
+    padding: 0; float: left;
+  }
+
+  .Menu li a{
+    color: #130400; font-size: 1.5em; padding: 15px;
+  }
+
+  .Menu li a:hover{
+    font-size: 1.5em; font-weight: 700; border: none; color: #a60105; box-shadow: #a60105; 
+  }
+
+  .buttons ul li {
+    width: 23%;
+  }
+
+  .com ul li {
+    width: 18%;
+  }
+
+  .com ul li a {
+    font-size: 13px;
+  }
+
+  .campo input[type="text"], .campo input[type="email"], .campo input[type= "time"], .campo input[type="number"], .campo select, .campo textarea {
+    width: 55%;
+    
+  }
+
+  fieldset.grupo .campo {
+    margin: auto; margin-right: 0; width: 35%;
+  }
+
+  fieldset.grupo1 .campo {
+    width: 20%;
+  }
+  .btn-geral {
+    width: 55%;
+  }
+}
+
+/*MEDIUM DEVICES*/
+
+@media screen and (min-width: 1024px){
+  .btn-menu {
+    display: none;
+  }
+  .btn-close{
+    display: none;
+  }
+  .Menu{
+    width: auto; height: 56px; line-height: 56px; float: right; background-color: #F5F5F5;  display: block !important; position: static; font-weight: 700;
+  }
+
+  .Menu li{
+    padding: 0; float: left;
+  }
+
+  .Menu li a{
+    color: #130400; font-size: 1.5em; padding: 15px;
+  }
+
+  .Menu li a:hover{
+     font-size: 1.5em; font-weight: 700; border: none; color: #a60105;
+  }
+
+  .buttons ul li {
+    width: 23%;
+  }
+
+  .com ul li {
+    width: 18%;
+  }
+  
+
+  .campo input[type="text"], .campo input[type="email"], .campo input[type= "time"], .campo select, .campo textarea {
+    width: 55%;
+    
+  }
+
+  fieldset.grupo .campo {
+    margin: auto; margin-right: 0; width: 35%;
+  }
+
+  fieldset.grupo1 .campo {
+    width: 20%; margin-right: 0;
+  }
+
+  .btn-geral {
+    width: 55%;
+  }
+}
+
+/*WIDESCREEN*/
+
+@media screen and (min-width: 1240px){
+  .btn-menu {
+    display: none;
+  }
+  .btn-close{
+    display: none;
+  }
+  .Menu{
+    width: auto; height: 56px; line-height: 56px; float: right; background-color: #F5F5F5;  display: block !important; position: static; font-weight: 700;
+  }
+
+  .Menu li{
+    padding: 0; float: left;
+  }
+
+  .Menu li a{
+    color: gray; font-size: 1.5em; padding: 15px;
+  }
+
+  .Menu li a:hover{
+     font-size: 1.5em; font-weight: 700; border: none; color:#a60105; text-shadow: 0px 0px 10px gray;
+  }
+
+  .com ul li {
+    width: 18%;
+  }
+
+  .buttons ul li {
+    width: 23%;
+  }
+
+  .campo input[type="text"], .campo input[type="email"], .campo input[type= "time"], .campo select, .campo textarea {
+    width: 50%;
+    
+  }
+
+  fieldset.grupo .campo {
+    margin: auto; margin-right: 0; width: 30%;
+  }
+
+  fieldset.grupo1 .campo {
+    margin: auto; width: 15%; margin-right: 0;
+  }
+
+  .btn-geral {
+    width: 50%;
+  }
+
+}
+
+
+
+/*Novos CSS*/
+
+/*Alteração de Canais - Organizador Bypass João*/
+
+.flex-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.flex-container label {
+  margin-right: 10px;
+  align-self: center; 
+}
+
+.flex-container select {
+  width: 100px;
+}
+
+@media (max-width: 768px) {
+  .flex-container {
+    flex-direction: column;
+  }
+}
+
+  .checkbox-inline {
+    display: inline-block;
+    margin-right: 10px; /* Espaçamento entre os checkboxes */
+  }
+
+
+/*DNS*/
+
+.cabecalho {
+    display: flex;
+    align-items: center; /* centraliza verticalmente */
+    justify-content: space-between; /* logo à esquerda, menu à direita */
+}
+
+.Menu ul {
+    display: flex;
+    gap: 20px; /* espaço entre os links */
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.Menu ul li a {
+    color: #c00000;
+    text-decoration: none;
+    font-weight: bold;
+}
+

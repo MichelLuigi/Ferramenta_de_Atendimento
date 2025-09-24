@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.4.2/css/all.css" integrity="sha384-/rXc/GQVaYpyDdyxK+ecHPVYJSN9bmVFBvjA/9eOB+pb3F2w2N6fc5qB9Ew5yIns" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/normalize.css" />
+    <link rel="icon" href="img/icon.png">
+    <title>Home</title>
+</head>
+<body>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<header class="cabecalho container d-flex align-items-center justify-content-between position-relative py-2">
+  <!-- Logo à esquerda -->
+  <a class="navbar-brand">
+    <img src="img/Logo-Adyl_cor.png" width="150" height="82" class="d-inline-block align-top" alt="" loading="lazy">
+  </a>
+
+  <!-- Botão Hamburguer à direita -->
+  <button class="btn-menu bg-crimson text-white border-0 p-2 rounded">
+    <i class="fa fa-bars fa-lg"></i>
+  </button>
+
+  <!-- Menu Dropdown à direita -->
+  <nav class="Menu bg-crimson p-3 rounded">
+    <a class="btn-close text-white d-block mb-3 text-end" style="font-size:1.2rem;"><i class="fa fa-times"></i></a>
+    <ul class="list-unstyled m-0 p-0 d-flex gap-2">
+      <li>
+        <a href="abertura.html" class="btn btn-light py-2 px-3 fw-bold d-flex align-items-center gap-1">
+          <i class="fa fa-plus"></i> ABERTURA
+        </a>
+      </li>
+      <li>
+        <a href="lentidao.html" class="btn btn-light py-2 px-3 fw-bold d-flex align-items-center gap-1">
+          <i class="fa fa-spinner"></i> LENTIDÃO
+        </a>
+      </li>
+      <li>
+        <a href="seminternet.html" class="btn btn-light py-2 px-3 fw-bold d-flex align-items-center gap-1">
+          <i class="fa fa-close"></i> SEM CONEXÃO
+        </a>
+      </li>
+      <li>
+        <a href="telefonia.html" class="btn btn-light py-2 px-3 fw-bold d-flex align-items-center gap-1">
+          <i class="fa fa-phone"></i> TELEFONIA
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<div class="banner container">
+    <div class="tittle">
+        <h2>Ferramenta de Atendimento</h2>
+        <h3>Criada para melhorar a qualidade do atendimento da Adyl Telecom</h3>
+    </div>
+</div>
+
+<div class="centro container">
+    <h2>Selecione o tipo de atendimento: </h2>
+    <div class="buttons container">
+        <ul>
+            <li>
+                <a class="btn abertura" href="abertura.html" role="button">
+                    <i class="fa fa-plus fa-3x" aria-hidden="true"></i>
+                    <br>
+                    <strong>ABERTURA</strong>
+                    <br>
+                </a>
+            </li>
+            <li>
+                <a class="btn lenta" href="lentidao.html" role="button">
+                    <i class="fa fa-spinner fa-3x" aria-hidden="true"></i>
+                    <br>
+                    <strong>LENTIDÃO</strong>
+                    <br>
+                </a>
+            </li>
+            <li>
+                <a class="btn sem" href="seminternet.html">
+                    <i class="fa fa-close fa-3x" aria-hidden="true"></i>
+                    <br>
+                    <strong>SEM CONEXÃO</strong>
+                    <br>
+                </a>
+            </li>
+            <li>
+                <a class="btn telefone" href="telefonia.html">
+                    <i class="fa fa-phone fa-3x" aria-hidden="true"></i>
+                    <br>
+                    <strong>TELEFONIA</strong>
+                    <br>
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<footer class="rodape container bg-crimson text-white py-2 d-flex justify-content-center align-items-center">
+    Adyl Telecom © 
+    <a href="img/carro.png" style="color: rgb(0, 0, 0); text-decoration: none; margin: 0 4px;">
+        <span id="copyright-year">2025</span>
+    </a> 
+    - Todos os direitos reservados
+</footer>
+
+<script>
+  // Toggle do menu
+  $(".btn-menu").click(function() {
+    $(".Menu").toggle();
+  });
+  $(".btn-close").click(function() {
+    $(".Menu").hide();
+  });
+</script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</body>
+</html>

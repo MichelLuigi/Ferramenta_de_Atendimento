@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lentidão</title>
+
+  <!-- Ícones e estilos -->
+  <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.4.2/css/all.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/normalize.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* Pequenas customizações úteis */
+    .rounded-4 { border-radius: 1rem; }
+    .flex-container { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .opc-section { margin-top: 1rem; }
+    pre#demo { white-space: pre-wrap; word-wrap: break-word; }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html">
+        <img src="img/Logo-Adyl.png" width="100" height="55" alt="Logo" loading="lazy">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+              aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center" id="navbarSupportedContent">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="index.html"><i class="fas fa-home"></i> Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="abertura.html"><i class="fa fa-plus"></i> Abertura</a></li>
+          <li class="nav-item"><a class="nav-link active" href="lentidao.html"><i class="fa fa-spinner"></i> Lentidão</a></li>
+          <li class="nav-item"><a class="nav-link active" href="seminternet.html"><i class="fas fa-times-circle"></i> Sem Conexão</a></li>
+          <li class="nav-item"><a class="nav-link active" href="telefonia.html"><i class="fas fa-phone"></i> Telefonia</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+<div class="container-fluid mt-3">
+  <form onsubmit="captura(event)">
+      <h2 class="text-center mb-4 fw-bold text-primary">Script de Lentidão</h2>
+      <p class="text-center text-dark fs-5 mb-4">Preencha as informações abaixo para relatar seu problema</p>
+
+      <form onsubmit="captura(event)">
+        <div class="accordion" id="formAccordion">
+
+          <!-- Relato -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseRelato">
+                Relato do Problema
+              </button>
+            </h2>
+            <div id="collapseRelato" class="accordion-collapse collapse show" data-bs-parent="#formAccordion">
+              <div class="accordion-body">
+                <input type="text" class="form-control" id="relato" placeholder="Ex: Conexão instável em dispositivos móveis">
+              </div>
+            </div>
+          </div>
+
+          <!-- Firmware -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFirmware">
+                Firmware
+              </button>
+            </h2>
+            <div id="collapseFirmware" class="accordion-collapse collapse" data-bs-parent="#formAccordion">
+              <div class="accordion-body">
+                <div>
+                  <input type="radio" name="firmware" id="firmwareSim">
+                  <label for="firmwareSim">Sim, versão:</label>
+                  <input type="text" class="form-control mt-2" id="firmwareVersao" placeholder="Ex: v1.0.5" style="display:none;">
+                </div>
+                <div class="mt-2">
+                  <input type="radio" name="firmware" id="firmwareNao">
+                  <label for="firmwareNao">Não, já está na última versão</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reiniciado -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseReiniciado">
+                Reiniciado Equipamento
+              </button>
+            </h2>
+            <div id="collapseReiniciado" class="accordion-collapse collapse" data-bs-parent="#formAccordion">
+              <div class="accordion-body">
+                <input type="checkbox" id="reiniciadoCheck">
+                <label for="reiniciadoCheck">Sim</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Band Steering -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBand">
+                Band Steering
+              </button>
+            </h2>
+            <div id="collapseBand" class="accordion-collapse collapse" data-bs-parent="#formAccordion">
+              <div class="accordion-body">
+                <input type="radio" name="bandSteering" id="bandHabilitado" value="Habilitado">
+                <label for="bandHabilitado">Habilitado</label>
+                <input type="radio" name="bandSteering" id="bandDesabilitado" value="Desabilitado" class="ms-3">
+                <label for="bandDesabilitado">Desabilitado</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- UPnP -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseUpnp">
+                UPnP
+              </button>
+            </h2>
+            <div id="collapseUpnp" class="accordion-collapse collapse" data-bs-parent="#formAccordion">
+              <div class="accordion-body">
+                <input type="radio" name="upnp" id="upnpHabilitado">
+                <label for="upnpHabilitado">Habilitado</label>
+                <input type="text" class="form-control mt-2" id="upnpMotivo" placeholder="Motivo (opcional)" style="display:none;">
+                <div class="mt-2">
+                  <input type="radio" name="upnp" id="upnpDesativado">
+                  <label for="upnpDesativado">Desativado</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Teste de Banda -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTesteBanda">
+                Teste de Banda
+              </button>
+            </h2>
+            <div id="collapseTesteBanda" class="accordion-collapse collapse" data-bs-parent="#formAccordion">
+              <div class="accordion-body">
+                <input type="checkbox" id="testeBandaCheckbox">
+                <label for="testeBandaCheckbox">Realizado Teste de Banda</label>
+                <div id="testResults" style="display:none;" class="mt-3">
+                  <input type="text" class="form-control mb-2" id="resultado24G" placeholder="Resultado 2.4G">
+                  <input type="text" class="form-control mb-2" id="resultado5G" placeholder="Resultado 5G">
+                  <input type="text" class="form-control mb-2" id="resultadoCabo" placeholder="Resultado Cabo Ethernet">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sinal de Fibra -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFibra">
+                Sinal de Fibra
+              </button>
+            </h2>
+            <div id="collapseFibra" class="accordion-collapse collapse" data-bs-parent="#formAccordion">
+              <div class="accordion-body">
+                <input type="text" class="form-control" id="sinal-fibra" placeholder="dBm">
+              </div>
+            </div>
+          </div>
+
+          <!-- Equipamento -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEquip">
+                Alteração de Canais - Equipamento
+              </button>
+            </h2>
+            <div id="collapseEquip" class="accordion-collapse collapse" data-bs-parent="#formAccordion">
+              <div class="accordion-body">
+                <div>
+                  <input type="radio" name="equipamentoTipo" id="equipZTE" value="zte">
+                  <label for="equipZTE">ZTE/Outros</label>
+                  <input type="radio" name="equipamentoTipo" id="equipHuawei" value="huawei" class="ms-3">
+                  <label for="equipHuawei">Huawei</label>
+                </div>
+
+                <!-- ZTE -->
+                <div id="zte-outros" style="display:none;" class="mt-3 border p-3 rounded">
+                  <label class="fw-bold">Configurações ZTE/Outros</label>
+                  <div class="mb-2">
+                    <input type="text" class="form-control mb-1" id="redes24" placeholder="2.4G de">
+                    <input type="text" class="form-control" id="redes24-mhz" placeholder="MHz">
+                    <input type="text" class="form-control mb-1" id="redes24novo" placeholder="2.4G para">
+                    <input type="text" class="form-control" id="redes24-novo" placeholder="MHz">
+                  </div>
+                  <div>
+                    <input type="text" class="form-control mb-1" id="redes5G" placeholder="5G de">
+                    <input type="text" class="form-control" id="redes5G-mhz" placeholder="MHz">
+                    <input type="text" class="form-control mb-1" id="redes5Gnovo" placeholder="5G para">
+                    <input type="text" class="form-control" id="redes5GMhznovo" placeholder="MHz">
+                  </div>
+                </div>
+
+                <!-- Huawei -->
+                <div id="hauwei-outros" style="display:none;" class="mt-3 border p-3 rounded">
+                  <label class="fw-bold">Configurações Huawei</label>
+                  <div class="mb-2">
+                    <input type="text" class="form-control mb-1" id="redes24-hauwei" placeholder="2.4G de">
+                    <input type="text" class="form-control" id="redes24-mhz-hauwei" placeholder="MHz">
+                    <input type="text" class="form-control mb-1" id="redes24novo-hauwei" placeholder="2.4G para">
+                    <input type="text" class="form-control" id="redes24-novo-hauwei" placeholder="MHz">
+                  </div>
+                  <div>
+                    <input type="text" class="form-control mb-1" id="redes5G-hauwei" placeholder="5G de">
+                    <input type="text" class="form-control" id="redes5G-mhz-hauwei" placeholder="MHz">
+                    <input type="text" class="form-control mb-1" id="redes5Gnovo-hauwei" placeholder="5G para">
+                    <input type="text" class="form-control" id="redes5GMhznovo-hauwei" placeholder="MHz">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DNS -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDNS">
+                Configuração de DNS
+              </button>
+            </h2>
+            <div id="collapseDNS" class="accordion-collapse collapse" data-bs-parent="#formAccordion">
+              <div class="accordion-body">
+                <div class="row">
+                  <div class="col-md-4">
+                    <input type="text" class="form-control mb-2" name="dns1" placeholder="DNS primário atual">
+                    <input type="text" class="form-control" name="dns1-novo" placeholder="DNS primário novo">
+                  </div>
+                  <div class="col-md-4">
+                    <input type="text" class="form-control mb-2" name="dns2" placeholder="DNS secundário atual">
+                    <input type="text" class="form-control" name="dns2-novo" placeholder="DNS secundário novo">
+                  </div>
+                  <div class="col-md-4">
+                    <input type="text" class="form-control mb-2" name="dns3" placeholder="DNS terciário atual">
+                    <input type="text" class="form-control" name="dns3-novo" placeholder="DNS terciário novo">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Observações -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseObs">
+                Observações
+              </button>
+            </h2>
+            <div id="collapseObs" class="accordion-collapse collapse" data-bs-parent="#formAccordion">
+              <div class="accordion-body">
+                <textarea id="observacao" class="form-control" placeholder="Observações adicionais"></textarea>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="d-flex justify-content-center mt-4">
+          <button type="submit" class="btn btn-success col-3">Gerar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <!-- Alerta que aparece quando copia -->
+      <div id="alert-copiado" class="alert alert-success text-center m-2" role="alert" style="display: none;">
+        Texto copiado!
+      </div>
+
+      <div class="modal-header">
+        <h5 class="modal-title">Resumo dos Dados de Lentidão</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <pre id="demo"></pre>
+      </div>
+      <div class="modal-footer">
+        <!-- Botão de copiar -->
+        <button type="button" class="btn btn-primary" onclick="copiarTexto()">Copiar</button>
+        <!-- Botão de fechar que recarrega -->
+        <button type="button" class="btn btn-danger" onclick="fecharModal()">Fechar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const firmwareSim = document.getElementById('firmwareSim');
+  const firmwareNao = document.getElementById('firmwareNao');
+  const firmwareVersao = document.getElementById('firmwareVersao');
+  firmwareSim.addEventListener('change', () => firmwareVersao.style.display='block');
+  firmwareNao.addEventListener('change', () => firmwareVersao.style.display='none');
+
+  const upnpHabilitado = document.getElementById('upnpHabilitado');
+  const upnpDesativado = document.getElementById('upnpDesativado');
+  const upnpMotivo = document.getElementById('upnpMotivo');
+  upnpHabilitado.addEventListener('change', () => upnpMotivo.style.display='block');
+  upnpDesativado.addEventListener('change', () => upnpMotivo.style.display='none');
+
+  const testeCheck = document.getElementById('testeBandaCheckbox');
+  const testResults = document.getElementById('testResults');
+  testeCheck.addEventListener('change', () => testResults.style.display = testeCheck.checked ? 'block' : 'none');
+
+  const equipZTE = document.getElementById('equipZTE');
+  const equipHuawei = document.getElementById('equipHuawei');
+  const zteDiv = document.getElementById('zte-outros');
+  const hauweiDiv = document.getElementById('hauwei-outros');
+  equipZTE.addEventListener('change', () => { zteDiv.style.display='block'; hauweiDiv.style.display='none'; });
+  equipHuawei.addEventListener('change', () => { hauweiDiv.style.display='block'; zteDiv.style.display='none'; });
+});
+
+function isSelected(val){ return val!==undefined && val!==null && String(val).trim()!==''; }
+
+function captura(e){
+  e.preventDefault();
+  const resumo = [];
+
+  const relato = document.getElementById('relato').value.trim();
+  if(relato) resumo.push("Problema: "+relato);
+
+  if(document.getElementById('firmwareSim').checked){
+    const ver = document.getElementById('firmwareVersao').value.trim();
+    resumo.push("Firmware atualizado: Sim" + (ver? " (Versão: "+ver+")" : ""));
+  } else if(document.getElementById('firmwareNao').checked){
+    resumo.push("Firmware atualizado: Não, já está na última versão");
+  }
+
+  const reiniciado = document.getElementById('reiniciadoCheck').checked;
+  if(reiniciado) resumo.push("Equipamento reiniciado: Sim");
+
+  const band = document.querySelector('input[name="bandSteering"]:checked');
+  if(band) resumo.push("Band Steering: "+band.value);
+
+  if(document.getElementById('upnpHabilitado').checked){
+    const motivo = document.getElementById('upnpMotivo').value.trim();
+    resumo.push("UPnP: Habilitado"+(motivo? " (Motivo: "+motivo+")":""));
+  } else if(document.getElementById('upnpDesativado').checked){
+    resumo.push("UPnP: Desativado");
+  }
+
+  if(document.getElementById('testeBandaCheckbox').checked){
+    const r24 = document.getElementById('resultado24G').value.trim();
+    const r5 = document.getElementById('resultado5G').value.trim();
+    const rcabo = document.getElementById('resultadoCabo').value.trim();
+    if(r24) resumo.push("Resultado do teste na rede 2.4G: "+r24);
+    if(r5) resumo.push("Resultado do teste na rede 5G: "+r5);
+    if(rcabo) resumo.push("Resultado do teste via Cabo: "+rcabo);
+  }
+
+  const fibra = document.getElementById('sinal-fibra').value.trim();
+  if(fibra) resumo.push("Sinal de Fibra: "+fibra+" dBm");
+
+  if(document.getElementById('equipZTE').checked){
+    resumo.push("Equipamento: ZTE/Outros");
+    const c24 = document.getElementById('redes24').value.trim();
+    const l24 = document.getElementById('redes24novo').value.trim();
+    if(isSelected(c24) && isSelected(l24)){
+      const mhz24 = document.getElementById('redes24-mhz').value.trim();
+      const mhz24n = document.getElementById('redes24-novo').value.trim();
+      resumo.push(`  2.4G de ${c24} em ${mhz24}MHz para ${l24} em ${mhz24n}MHz`);
+    }
+    const c5 = document.getElementById('redes5G').value.trim();
+    const l5 = document.getElementById('redes5Gnovo').value.trim();
+    if(isSelected(c5) && isSelected(l5)){
+      const mhz5 = document.getElementById('redes5G-mhz').value.trim();
+      const mhz5n = document.getElementById('redes5GMhznovo').value.trim();
+      resumo.push(`  5G de ${c5} em ${mhz5}MHz para ${l5} em ${mhz5n}MHz`);
+    }
+  } else if(document.getElementById('equipHuawei').checked){
+    resumo.push("Equipamento: Huawei");
+    const c24h = document.getElementById('redes24-hauwei').value.trim();
+    const l24h = document.getElementById('redes24novo-hauwei').value.trim();
+    if(isSelected(c24h) && isSelected(l24h)){
+      const mhz24h = document.getElementById('redes24-mhz-hauwei').value.trim();
+      const mhz24hn = document.getElementById('redes24-novo-hauwei').value.trim();
+      resumo.push(`  2.4G de ${c24h} em ${mhz24h}MHz para ${l24h} em ${mhz24hn}MHz`);
+    }
+    const c5h = document.getElementById('redes5G-hauwei').value.trim();
+    const l5h = document.getElementById('redes5Gnovo-hauwei').value.trim();
+    if(isSelected(c5h) && isSelected(l5h)){
+      const mhz5h = document.getElementById('redes5G-mhz-hauwei').value.trim();
+      const mhz5hn = document.getElementById('redes5GMhznovo-hauwei').value.trim();
+      resumo.push(`  5G de ${c5h} em ${mhz5h}MHz para ${l5h} em ${mhz5hn}MHz`);
+    }
+  }
+
+  ['dns1','dns2','dns3'].forEach((d,i)=>{
+    const atual = document.querySelector(`input[name='${d}']`).value.trim();
+    const novo = document.querySelector(`input[name='${d}-novo']`).value.trim();
+    if(atual||novo){
+      const label = i===0 ? "DNS primário" : i===1 ? "DNS secundário" : "DNS terciário";
+      resumo.push(`${label} de: ${atual||"vazio"} para ${novo||"vazio"}`);
+    }
+  });
+
+  const obs = document.getElementById('observacao').value.trim();
+  if(obs) resumo.push("Observações: "+obs);
+
+  document.getElementById('demo').textContent = resumo.join("\n");
+  const modal = new bootstrap.Modal(document.getElementById('exampleModal'));
+  modal.show();
+}
+
+// Função para copiar texto
+function copiarTexto() {
+  const texto = document.getElementById("demo").innerText;
+  navigator.clipboard.writeText(texto).then(() => {
+    let alerta = document.getElementById("alert-copiado");
+    alerta.style.display = "block"; // mostra
+    setTimeout(() => {
+      alerta.style.display = "none"; // esconde depois de 3s
+    }, 3000);
+  });
+}
+
+// Função para fechar modal e atualizar página
+function fecharModal() {
+  const modal = bootstrap.Modal.getInstance(document.getElementById('exampleModal'));
+  modal.hide();
+  location.reload(); // força refresh
+}
+</script>
+
+</body>
+</html>
